@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>APP Estudio </title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <div class="app">
+
+  <!-- Inicio -->
+  <!-- Inicio -->
+<section id="start" class="screen active start-screen">
+
+  <div class="sky">
+
+    <!-- nube decorativa -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+
+    <div class="start-content">
+
+      <!-- Mascota -->
+      <div class="owl">🦉</div>
+
+      <!-- Título -->
+      <h1>StudyUp</h1>
+
+      <!-- Botón -->
+      <button class="start-btn" onclick="startApp()">
+        Comenzar
+      </button>
+
+    </div>
+
+    <!-- decoración inferior -->
+    <div class="decor">
+      📚
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- App -->
+  <section id="main" class="hidden">
+
+    <!-- Calendario -->
+    <div id="calendar" class="tab active">
+      <h2 id="monthTitle"></h2>
+      <div id="calendarGrid" class="calendar"></div>
+
+      <h3 id="selectedTitle"></h3>
+      <div class="card" id="dayTasks"></div>
+    </div>
+
+    <!-- Tareas -->
+    <div id="tasks" class="tab">
+      <h2>Añadir tarea</h2>
+
+      <input type="text" id="taskInput" placeholder="Nombre tarea">
+      <input type="date" id="taskDate">
+      <input type="time" id="taskTime">
+      <input type="number" id="taskDuration" placeholder="Duración (minutos)">
+
+      <button onclick="addTask()">Añadir</button>
+
+      <h3>Tareas</h3>
+      <div id="taskList"></div>
+    </div>
+
+    <!-- Estudio -->
+    <div id="study" class="tab">
+      <h2>Estudio</h2>
+
+      <div id="timer">00:00:00</div>
+
+      <button onclick="startStudy()">▶️</button>
+      <button onclick="pauseStudy()">⏸️</button>
+      <button onclick="stopStudy()">⏹️</button>
+
+      <h3>Sesiones</h3>
+      <div id="sessionList"></div>
+    </div>
+
+    <!-- Perfil -->
+    <div id="profile" class="tab">
+      <div style="display:flex; justify-content:space-between;">
+        <h2>Perfil</h2>
+        <button onclick="toggleEditProfile()">✏️</button>
+      </div>
+
+      <img id="profilePic" class="profile-pic" />
+      <p id="profileName">Sin nombre</p>
+
+      <p>Tiempo estudiado: <span id="hours">0h 0min</span></p>
+      <p>Puntos: <span id="points">0</span> ⭐</p>
+      <p>Nivel: <span id="level"></span> 🏆</p>
+
+      <div id="editSection" class="hidden">
+        <input type="text" id="nameInput" placeholder="Nombre">
+        <input type="file" id="photoInput">
+        <button onclick="saveProfile()">Guardar</button>
+      </div>
+    </div>
+
+    <!-- Menú -->
+    <nav>
+      <button onclick="showTab('calendar')">📅</button>
+      <button onclick="showTab('tasks')">📝</button>
+      <button onclick="showTab('study')">⏱️</button>
+      <button onclick="showTab('profile')">👤</button>
+    </nav>
+
+  </section>
+
+</div>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
